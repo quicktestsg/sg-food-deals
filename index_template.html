@@ -31,7 +31,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="manifest" href="manifest.json">
-    <link rel="stylesheet" href="style.css?v=7">
+    <link rel="stylesheet" href="style.css?v=8">
 
     <!-- OneSignal Web Push SDK -->
     <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
@@ -150,14 +150,11 @@
 
     </section>
 
-    <!-- ═══ DEALS FEED (full list) ═══ -->
+    <!-- ═══ DEALS FEED (lazy-loaded from deals_fragment.html — see app.js) ═══ -->
     <section class="post-list tab-pane" id="pane-deals">
         <p class="deals-section-sub" data-i18n="deals.subtitle">Curated from social media — promo codes, 1-for-1s, freebies & flash sales</p>
-        <div class="deal-list">
-
-            <!-- DEALS_INSERT -->
-
-        </div>
+        <div class="deal-list" id="dealsList"></div>
+        <button class="deals-load-more" id="dealsLoadMore" data-i18n="deals.loadMore">Load more deals</button>
     </section>
 
     <footer class="footer">
@@ -192,6 +189,6 @@
     </footer>
 </div>
 
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

@@ -24,6 +24,7 @@ const i18n = {
         'deals.title': 'Today\'s Deals',
         'deals.subtitle': 'Curated from social media — promo codes, 1-for-1s, freebies & flash sales',
         'deals.viewSource': 'View source →',
+        'deals.loadMore': 'Load more deals',
         'preview.allPosts': 'View all',
         'preview.allDeals': 'View all deals',
         'about.title': 'About',
@@ -43,6 +44,7 @@ const i18n = {
         'deals.title': '今日优惠',
         'deals.subtitle': '精选自社交媒体——优惠码、买一送一、免费福利与限时促销',
         'deals.viewSource': '查看来源 →',
+        'deals.loadMore': '加载更多优惠',
         'preview.allPosts': '查看全部',
         'preview.allDeals': '查看全部优惠',
         'about.title': '关于',
@@ -111,6 +113,7 @@ function switchFeed(target) {
         pane.classList.toggle('active', pane.id === 'pane-' + target);
     });
     localStorage.setItem('food-feed', target);
+    if (target === 'deals') ensureDealsLoaded();
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -128,11 +131,13 @@ if (savedFeed === 'posts' || savedFeed === 'deals') {
 }
 
 // ─── Country filter ───
+let activeCountry = 'all';
 document.querySelectorAll('.country-pill').forEach(pill => {
     pill.addEventListener('click', () => {
         document.querySelectorAll('.country-pill').forEach(p => p.classList.remove('active'));
         pill.classList.add('active');
         const country = pill.dataset.country;
+        activeCountry = country;
         // Filter deal cards
         document.querySelectorAll('.deal-card').forEach(card => {
             if (country === 'all' || card.dataset.country === country) {
@@ -151,6 +156,48 @@ document.querySelectorAll('.country-pill').forEach(pill => {
         });
     });
 });
+
+// ─── Deals feed: lazy-load fragment + batched rendering ───
+// index.html ships only the preview; the full 400+ card feed lives in
+// deals_fragment.html, fetched on first open of the Deals tab and rendered
+// 40 cards at a time (keeps mobile browsers from freezing on a huge DOM).
+const DEALS_BATCH = 40;
+let dealsQueue = null;       // card nodes pending render
+let dealsFetchPromise = null;
+
+function ensureDealsLoaded() {
+    if (dealsFetchPromise) return dealsFetchPromise;
+    if (!document.getElementById('dealsList')) return Promise.resolve();
+    dealsFetchPromise = fetch('deals_fragment.html')
+        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+        .then(html => {
+            const tpl = document.createElement('template');
+            tpl.innerHTML = html;
+            dealsQueue = Array.from(tpl.content.querySelectorAll('.deal-card'));
+            renderMoreDeals();
+        })
+        .catch(err => {
+            dealsFetchPromise = null;   // allow retry on next tab open
+            console.warn('Deals fragment load failed:', err);
+        });
+    return dealsFetchPromise;
+}
+
+function renderMoreDeals() {
+    const list = document.getElementById('dealsList');
+    const btn = document.getElementById('dealsLoadMore');
+    if (!list || !dealsQueue) return;
+    dealsQueue.splice(0, DEALS_BATCH).forEach(card => {
+        if (activeCountry !== 'all' && card.dataset.country !== activeCountry) {
+            card.style.display = 'none';
+        }
+        list.appendChild(card);
+    });
+    applyLang(currentLang);   // translate the freshly inserted cards
+    if (btn) btn.hidden = dealsQueue.length === 0;
+}
+
+document.getElementById('dealsLoadMore')?.addEventListener('click', renderMoreDeals);
 
 // ─── Image lightbox ───
 (function() {

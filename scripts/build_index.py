@@ -29,11 +29,12 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_DIR = os.path.dirname(SCRIPT_DIR)
 TEMPLATE = os.path.join(PROJECT_DIR, "index_template.html")
 OUTPUT = os.path.join(PROJECT_DIR, "index.html")
+FRAGMENT = os.path.join(PROJECT_DIR, "deals_fragment.html")
 POSTS_MANIFEST = os.path.join(SCRIPT_DIR, "posts.json")
 SITEMAP = os.path.join(PROJECT_DIR, "sitemap.xml")
 
 BASE_URL = "https://quicktestsg.github.io/sg-food-deals"
-CSS_VERSION = "7"
+CSS_VERSION = "8"
 DEALS_PREVIEW_COUNT = 6
 POSTS_PREVIEW_COUNT = 4
 
@@ -250,7 +251,7 @@ def main():
 
     # Bump CSS version
     template = re.sub(r'style\.css\?v=\d+', f'style.css?v={CSS_VERSION}', template)
-    template = re.sub(r'app\.js\?v=\d+', 'app.js?v=4', template)
+    template = re.sub(r'app\.js\?v=\d+', 'app.js?v=5', template)
 
     # ── POSTS ──
     with open(POSTS_MANIFEST, "r") as f:
@@ -271,7 +272,11 @@ def main():
     cards = generate_all_cards(cache)
     deals_html = "\n\n".join(cards)
 
-    template = template.replace("<!-- DEALS_INSERT -->", deals_html)
+    # Full deals feed ships as a lazy-loaded fragment — app.js fetches it when
+    # the Deals tab is opened and renders in batches. Keeps index.html light
+    # (it was 1.2MB+ with 400+ inline cards, which froze mobile browsers).
+    with open(FRAGMENT, "w") as f:
+        f.write(deals_html + "\n")
 
     preview_cards = cards[:DEALS_PREVIEW_COUNT]
     deals_preview_html = "\n\n".join(preview_cards)
@@ -310,6 +315,8 @@ def main():
           f"{len(countries)} countries", file=sys.stderr)
     print(f"   CSS version: v={CSS_VERSION}", file=sys.stderr)
     print(f"   Sitemap: {len(posts) + 2} URLs", file=sys.stderr)
+    frag_bytes = os.path.getsize(FRAGMENT)
+    print(f"   Deals fragment: {frag_bytes:,} bytes (lazy-loaded)", file=sys.stderr)
 
 
 if __name__ == "__main__":
