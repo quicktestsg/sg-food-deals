@@ -8415,24 +8415,6 @@
       "excerpt_zh": "12月在 DUO Galleria 参与商户消费满 $50，即可换取 $10 电子礼券和停车券，数量有限，先到先得。"
     },
     {
-      "id": "afa46816fa5e92f2",
-      "source_type": "rss",
-      "source_name": "EverydayOnSales",
-      "source_url": "https://sg.everydayonsales.com/now-till-6-december-2026-irun-singapore-adizero-evo-sl-running-shoes-special-sale-from-119-50-spend-get-up-to-80-bounceback-voucher-at-313somerset-queensway-shopping-centre-online/",
-      "source_color": "#8b5cf6",
-      "source_favicon": "https://www.google.com/s2/favicons?domain=everydayonsales.com&sz=64",
-      "source_lang": "en",
-      "title": "Now till 6 December 2026: iRun Singapore: Adizero Evo SL Running Shoes Special Sale from $119.50 + Spend & Get Up to $80 Bounceback Voucher at 313@somerset, Queensway Shopping Centre & Online",
-      "excerpt": "Looking for a new pair of running shoes? iRun Singapore brings back the popular adidas Adizero Evo SL with special prices starting from just $119.50! Shop until 6 December 2026 and enjoy additional Spend & Get rewards, including a $50 Bounceback Voucher with $150 spending or an $80 voucher with...",
-      "image": "https://sg.everydayonsales.com/wp-content/uploads/2026/12/iRun-Singapore-Adizero-Evo-SL-Running-Shoes-Special-Sale.jpg",
-      "deal_type": "deal",
-      "country": "SG",
-      "published_at": "2026-12-02T14:30:14+00:00",
-      "fetched_at": "2026-12-03T00:00:50.893118+00:00",
-      "translation_zh": "即日起至2026年12月6日：iRun Singapore——adidas Adizero Evo SL 跑鞋特卖 $119.50 起，消费再送最高 $80 回馈券",
-      "excerpt_zh": "想换跑鞋的别错过：热门的 adidas Adizero Evo SL 回归特卖，$119.50 起，还有消费满额送最高 $80 回馈券。"
-    },
-    {
       "id": "2127632480211706176",
       "url": "https://x.com/GreatDealsSG/status/2127632480211706176",
       "label": "CHAGEE",
@@ -9733,6 +9715,24 @@
       "fetched_at": "2026-12-13T10:30:36.024549+00:00",
       "translation_zh": "Dunkin' Sunny Egg 星期日买一送一",
       "excerpt_zh": "Dunkin' 逢星期日在指定门店推出 Sunny Egg 买一送一：购买任意两件符合条件的 Sunny Egg 商品，价格较低的一件免费。"
+    },
+    {
+      "id": "949d0599698fe6a8",
+      "source_type": "rss",
+      "source_name": "SINGPromos",
+      "source_url": "https://singpromos.com/dining-restaurants-food/kfc-spore-6-50-zinger-meal-app-deal-on-14-dec-2026-311065/",
+      "source_color": "#f59e0b",
+      "source_favicon": "https://www.google.com/s2/favicons?domain=singpromos.com&sz=64",
+      "source_lang": "en",
+      "title": "KFC S’pore $6.50 Zinger Meal App Deal on 14 Dec 2026",
+      "excerpt": "Save 22% off the usual price, with medium fries and Coca-Cola Zero Sugar included [ Read more at SINGPROMOS.COM ]",
+      "image": "https://cdn.singpromos.com/wp-content/uploads/2026/09/KFC-Zinger-feat-singpromos.com-27-Sep-2026.jpg",
+      "deal_type": "deal",
+      "country": "SG",
+      "published_at": "2026-12-13T17:52:10+00:00",
+      "fetched_at": "2026-12-14T00:00:45.812611+00:00",
+      "translation_zh": "KFC 新加坡 12月14日 App 优惠：S$6.50 Zinger 套餐",
+      "excerpt_zh": "比原价便宜22%，套餐含中薯条和 Coca-Cola Zero Sugar（详情见 SINGPROMOS.COM）"
     }
   ]
 }
